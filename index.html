@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patricia Carril · Marketing digital, contenidos y SEO</title>
+<meta name="description" content="Portfolio de Patricia Carril: periodista especializada en marketing digital, contenidos, SEO, redes sociales e IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F2EC; --paper:#FFFDF9; --ink:#1E1C1A; --muted:#6A635B; --line:#E3DCD2;
+    --accent:#B5523B; --accent-soft:#F3E1D9; --sage:#5E7360; --sage-soft:#E4EBE2;
+    --li:#0A66C2;
+    --serif:"Fraunces", Georgia, serif; --sans:"Inter", system-ui, sans-serif;
+    --max:1120px; --r:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;letter-spacing:-.01em}
+  .eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(246,242,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:var(--serif);font-weight:700;font-size:1.2rem;text-decoration:none}
+  .logo span{color:var(--accent)}
+  .menu{display:flex;gap:26px;list-style:none}
+  .menu a{text-decoration:none;font-size:.92rem;font-weight:500;color:var(--muted)}
+  .menu a:hover{color:var(--ink)}
+  .menu .li-link{color:var(--li)}
+  .burger{display:none;background:none;border:0;font-size:1.5rem;cursor:pointer}
+
+  /* HERO */
+  .hero{padding:96px 0 80px}
+  .hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:end}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.6rem);margin:14px 0 22px}
+  .hero h1 em{font-style:italic;color:var(--accent)}
+  .hero p.lead{font-size:1.15rem;color:var(--muted);max-width:56ch}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:.93rem;text-decoration:none;border:1.5px solid var(--ink);transition:.2s}
+  .btn.solid{background:var(--ink);color:var(--paper)}
+  .btn.solid:hover{background:var(--accent);border-color:var(--accent)}
+  .btn.ghost:hover{background:var(--ink);color:var(--paper)}
+  .btn.li{background:var(--li);border-color:var(--li);color:#fff}
+  .btn.li:hover{filter:brightness(1.1)}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+  .stat b{display:block;font-family:var(--serif);font-size:2.1rem;line-height:1;color:var(--accent)}
+  .stat span{font-size:.85rem;color:var(--muted)}
+
+  /* SECTIONS */
+  section{padding:88px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(2rem,4vw,2.9rem);margin-top:8px}
+  .sec-head p{max-width:52ch;color:var(--muted)}
+  .alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  .about-grid p{margin-bottom:16px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .pill{background:var(--sage-soft);color:var(--sage);font-size:.82rem;font-weight:600;padding:6px 12px;border-radius:999px}
+
+  /* EXPERIENCE */
+  .job{display:grid;grid-template-columns:220px 1fr;gap:40px;padding:40px 0;border-top:1px solid var(--line)}
+  .job:first-of-type{border-top:0;padding-top:0}
+  .job .when{font-size:.88rem;color:var(--muted)}
+  .job .when strong{display:block;font-family:var(--serif);font-size:1.25rem;color:var(--ink);margin-bottom:4px}
+  .job h3{font-size:1.6rem;margin-bottom:4px}
+  .job .role{color:var(--accent);font-weight:600;margin-bottom:14px}
+  .job ul{padding-left:18px;margin:12px 0}
+  .job li{margin-bottom:6px}
+  .job-body{display:grid;grid-template-columns:1fr 300px;gap:32px;align-items:start}
+  .thumb{border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+  .kpi{background:var(--accent-soft);border-radius:10px;padding:12px}
+  .kpi b{font-family:var(--serif);font-size:1.35rem;display:block;line-height:1.1}
+  .kpi span{font-size:.76rem;color:var(--muted)}
+  .doc-link{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.9rem;color:var(--accent);text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:1px}
+  .doc-link:hover{color:var(--ink)}
+
+  /* PROJECTS */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+  .filters button{font:500 .88rem var(--sans);padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);cursor:pointer;color:var(--muted)}
+  .filters button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s, box-shadow .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(0,0,0,.4)}
+  .card .img{aspect-ratio:4/3;overflow:hidden;background:#ddd;border-bottom:1px solid var(--line)}
+  .card .img img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .card .body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .card .meta{font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sage)}
+  .card h3{font-size:1.3rem}
+  .card p{font-size:.93rem;color:var(--muted)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+  .tag{font-size:.74rem;border:1px solid var(--line);padding:3px 9px;border-radius:999px;color:var(--muted)}
+  .card .doc-link{margin-top:6px;align-self:flex-start}
+  .card.hide{display:none}
+
+  /* EDUCATION */
+  .edu{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .edu-item{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:grid;grid-template-columns:90px 1fr;gap:16px}
+  .edu-item .y{font-family:var(--serif);font-weight:600;color:var(--accent)}
+  .edu-item h3{font-family:var(--sans);font-size:1rem;font-weight:600;line-height:1.35}
+  .edu-item p{font-size:.86rem;color:var(--muted)}
+  .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+  .tool-box{border-top:2px solid var(--ink);padding-top:14px}
+  .tool-box h3{font-family:var(--sans);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+  .tool-box p{font-size:.92rem;color:var(--muted)}
+
+  /* LINKEDIN */
+  .linkedin{background:#14233A;color:#F2F4F7}
+  .linkedin .eyebrow{color:#7FB4F0}
+  .linkedin .sec-head p{color:#B9C3D1}
+  .li-grid{display:grid;grid-template-columns:340px 1fr;gap:32px;align-items:start}
+  .li-profile{background:#1D3150;border-radius:var(--r);padding:28px}
+  .li-profile .avatar{width:64px;height:64px;border-radius:50%;background:var(--li);display:grid;place-items:center;font-family:var(--serif);font-size:1.6rem;font-weight:700;margin-bottom:16px}
+  .li-profile h3{font-size:1.4rem}
+  .li-profile p{font-size:.9rem;color:#B9C3D1;margin:6px 0 20px}
+  .li-topics{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .li-topic{background:#1D3150;border:1px solid #2B4469;border-radius:var(--r);padding:24px;text-decoration:none;display:flex;flex-direction:column;gap:10px;transition:.2s}
+  .li-topic:hover{border-color:#7FB4F0}
+  .li-topic .n{font-family:var(--serif);font-size:2rem;color:#7FB4F0;line-height:1}
+  .li-topic h3{font-size:1.2rem}
+  .li-topic p{font-size:.9rem;color:#B9C3D1}
+  .li-topic .go{margin-top:auto;font-size:.85rem;font-weight:600;color:#7FB4F0}
+  /* Para destacar posts concretos: pega aquí los iframes de "Insertar publicación" de LinkedIn */
+  .li-embeds{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:24px}
+  .li-embeds:empty{display:none}
+  .li-embeds iframe{width:100%;min-height:560px;border:0;border-radius:10px;background:#fff}
+
+  /* CONTACT */
+  .contact{text-align:center;padding:110px 0}
+  .contact h2{font-size:clamp(2.2rem,5vw,3.6rem);max-width:18ch;margin:12px auto 18px}
+  .contact p{color:var(--muted);max-width:50ch;margin:0 auto}
+  .contact .cta{justify-content:center}
+  footer{border-top:1px solid var(--line);padding:28px 0;font-size:.84rem;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  /* RESPONSIVE */
+  @media (max-width:960px){
+    .hero-grid,.about-grid,.li-grid{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr 1fr}
+    .job{grid-template-columns:1fr;gap:12px}
+    .job-body{grid-template-columns:1fr}
+    .job-body .thumb{max-width:420px}
+    .tools{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:700px){
+    .menu{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line)}
+    .menu.open{display:flex}
+    .menu a{display:block;padding:14px 24px}
+    .burger{display:block}
+    .grid,.edu,.li-topics,.tools{grid-template-columns:1fr}
+    .kpis{grid-template-columns:1fr 1fr}
+    section{padding:64px 0}
+    .hero{padding:56px 0}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#inicio" class="logo">Patricia Carril<span>.</span></a>
+    <button class="burger" aria-label="Abrir menú" onclick="document.querySelector('.menu').classList.toggle('open')">☰</button>
+    <ul class="menu" onclick="this.classList.remove('open')">
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#experiencia">Experiencia</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#formacion">Formación</a></li>
+      <li><a href="#linkedin" class="li-link">LinkedIn</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Periodista · Marketing digital · Contenidos · SEO · IA</span>
+      <h1>Contenidos que <em>conectan</em>, estrategias que <em>se miden</em>.</h1>
+      <p class="lead">Soy Patricia Carril. Llevo más de 9 años creando contenido, posicionando webs y haciendo crecer comunidades. Ahora sumo la IA, la automatización y el marketing B2B para llevar marcas del dato a la publicación.</p>
+      <div class="cta">
+        <a class="btn solid" href="#experiencia">Ver mi trabajo</a>
+        <a class="btn li" href="https://www.linkedin.com/in/patricia-social-media-marketing" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn ghost" href="docs/cv-patricia-carril-2026.pdf" target="_blank">Descargar CV</a>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>+9</b><span>años en contenidos, SEO y redes sociales</span></div>
+      <div class="stat"><b>130K</b><span>seguidores en Instagram para Jardinatis</span></div>
+      <div class="stat"><b>+137K</b><span>suscriptores en un canal de YouTube creado desde cero</span></div>
+      <div class="stat"><b>+600</b><span>artículos SEO publicados</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- SOBRE MÍ -->
+<section id="sobre-mi" class="alt">
+  <div class="wrap about-grid">
+    <div>
+      <span class="eyebrow">Sobre mí</span>
+      <h2 style="font-size:clamp(2rem,4vw,2.9rem);margin-top:8px">Periodista de formación, marketer de profesión.</h2>
+    </div>
+    <div>
+      <p>Me formé como periodista en la UPV/EHU y pasé casi nueve años en Hogarmanía (Grupo Bainet) como redactora SEO y community manager de Jardinatis, su vertical de jardinería. Allí aprendí a escribir para buscadores y para personas, a crear canales desde cero y a leer los datos para decidir qué publicar.</p>
+      <p>Hoy combino esa base con la inteligencia artificial, la automatización y el marketing B2B: prospección comercial, lanzamientos digitales, email marketing y webinars con empresas colaboradoras.</p>
+      <div class="pills">
+        <span class="pill">Estrategia de contenidos</span><span class="pill">SEO y GEO</span><span class="pill">Redes sociales</span>
+        <span class="pill">Email marketing</span><span class="pill">Lanzamientos digitales</span><span class="pill">Prospección B2B</span><span class="pill">IA generativa</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCIA -->
+<section id="experiencia">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Parte profesional</span><h2>Experiencia</h2></div>
+      <p>Mi trabajo en cada empresa, con el detalle de lo que hice y los resultados. Cada caso enlaza al dosier completo.</p>
+    </div>
+
+    <article class="job">
+      <div class="when"><strong>2026 – hoy</strong>Prácticas · Bilbao</div>
+      <div>
+        <h3>Brain and Code</h3>
+        <div class="role">Marketing digital y comercial · Coordinación de proyectos</div>
+        <div class="job-body">
+          <div>
+            <p>Escuela de formación en IA y tecnología. Me ocupo del ciclo completo de comunicación, de la idea a la publicación, en cuatro frentes:</p>
+            <ul>
+              <li><b>Redes sociales de la marca</b>: Instagram, LinkedIn, YouTube y blog, con contenido que aporta valor (trucos de IA, programas formativos, uso crítico de la IA).</li>
+              <li><b>Lanzamiento de Kriteria.ai</b>, la primera academia de IA para jóvenes de 10 a 18 años en Bilbao (con la Fundación Fair Saturday): Instagram desde cero, campaña <i>Early Bird</i>, 14 estados de WhatsApp y emails en Klaviyo a los leads que aún no habían comprado.</li>
+              <li><b>Prospección B2B</b>: bases de datos de nuevos clientes a partir del perfil de los anteriores.</li>
+              <li><b>Coordinación de formaciones y marketing con empresas asociadas</b>: calendarios, docentes, campus virtual y webinars con Esden y LIN3S.</li>
+            </ul>
+            <a class="doc-link" href="docs/brain-and-code.pdf" target="_blank">Ver dosier de prácticas (PDF) ↗</a>
+          </div>
+          <div class="thumb"><img src="img/brainandcode.jpg" alt="Portada del dosier de prácticas en Brain and Code" loading="lazy"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="when"><strong>2017 – 2025</strong>Hogarmanía · Grupo Bainet · Bilbao</div>
+      <div>
+        <h3>Jardinatis (Hogarmanía)</h3>
+        <div class="role">Redactora SEO y social media manager</div>
+        <div class="kpis">
+          <div class="kpi"><b>20K → 130K</b><span>seguidores en Instagram</span></div>
+          <div class="kpi"><b>+750K</b><span>comunidad en Facebook</span></div>
+          <div class="kpi"><b>+137K</b><span>suscriptores en YouTube</span></div>
+          <div class="kpi"><b>41K</b><span>seguidores en Pinterest, desde cero</span></div>
+        </div>
+        <div class="job-body">
+          <div>
+            <p>Casi nueve años al frente de la vertical de jardinería de Hogarmanía, vinculada a programas de televisión en Nova (Atresmedia) y después a YouTube. También apoyé a Bricomanía y Decogarden.</p>
+            <ul>
+              <li><b>Vídeo vertical que funciona</b>: más de 5 millones de reproducciones en 15 reels; el mejor llegó a 1,3 millones.</li>
+              <li><b>SEO de largo recorrido</b>: más de 600 artículos. Cuatro de los cinco más vistos en mayo de 2025 siguen en el top 3 de Google. También gestioné canibalizaciones, redirecciones 301 y una migración web.</li>
+              <li><b>Estrategia multicanal</b>: un mismo tema adaptado a cinco redes (el caso del limonero rondó las 700.000 reproducciones).</li>
+              <li><b>Negocio y retención</b>: afiliación (Amazon, El Corte Inglés), contenidos patrocinados y newsletters mensuales y semanales.</li>
+            </ul>
+            <a class="doc-link" href="docs/jardinatis.pdf" target="_blank">Ver portfolio Jardinatis (PDF) ↗</a>
+          </div>
+          <div class="thumb"><img src="img/jardinatis.jpg" alt="Portada del portfolio de Jardinatis" loading="lazy"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="when"><strong>2016</strong>Prácticas de verano</div>
+      <div>
+        <h3>Telenorte (TVE)</h3>
+        <div class="role">Redacción y edición audiovisual</div>
+        <p>Redacción de noticias y edición de piezas audiovisuales para el informativo territorial de TVE en el País Vasco.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- PROYECTOS -->
+<section id="proyectos" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Formación aplicada</span><h2>Proyectos académicos</h2></div>
+      <p>Lo que he construido en cada curso: planes de marketing, tiendas online y retos con empresas reales. Son casos académicos, pero hechos como encargos profesionales.</p>
+    </div>
+
+    <div class="filters" role="tablist">
+      <button class="on" data-f="all">Todos</button>
+      <button data-f="estrategia">Estrategia y plan de marketing</button>
+      <button data-f="web">Web y e-commerce</button>
+      <button data-f="editorial">Editorial</button>
+    </div>
+
+    <div class="grid">
+      <article class="card" data-c="estrategia">
+        <div class="img"><img src="img/inetum.jpg" alt="Reto Inetum aupa! 2026" loading="lazy"></div>
+        <div class="body">
+          <span class="meta">BBK Bootcamp The Bridge · 2026</span>
+          <h3>Reto Inetum «aupa!»</h3>
+          <p>Una app para descubrir Euskadi como un local, desarrollada junto a los equipos de Data, Full Stack y Ciberseguridad. Desde Marketing definimos el posicionamiento, el indicador LocalScore, los buyer persona, el modelo de rentabilidad (equilibrio en unos 17 meses) y el embudo del turista.</p>
+          <div class="tags"><span class="tag">Buyer persona</span><span class="tag">Modelo de negocio</span><span class="tag">Funnel</span><span class="tag">KPIs</span></div>
+          <a class="doc-link" href="docs/reto-inetum-aupa-2026.pdf" target="_blank">Ver proyecto ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-c="web">
+        <div class="img"><img src="img/wordpress.jpg" alt="Tienda WordPress Amai gabe" loading="lazy"></div>
+        <div class="body">
+          <span class="meta">INATEC · CMS y e-commerce · 2025</span>
+          <h3>Amai gabe · tienda de moda en WordPress</h3>
+          <p>Tienda multimarca de moda atemporal hecha en WordPress y WooCommerce: identidad, catálogo por categorías, fichas de producto, páginas de marca y de envíos, métodos de pago y contacto.</p>
+          <div class="tags"><span class="tag">WordPress</span><span class="tag">WooCommerce</span><span class="tag">UX</span><span class="tag">Branding</span></div>
+          <a class="doc-link" href="docs/web-wordpress-amai-gabe.pdf" target="_blank">Ver capturas ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-c="web">
+        <div class="img"><img src="img/prestashop.jpg" alt="Tienda PrestaShop Amai gabe Home" loading="lazy"></div>
+        <div class="body">
+          <span class="meta">INATEC · CMS y e-commerce · 2025</span>
+          <h3>Amai gabe Home · tienda de decoración en PrestaShop</h3>
+          <p>Extensión de la marca al hogar: tienda en PrestaShop con categorías por estancia, productos destacados, una campaña promocional de temporada y captación para la newsletter.</p>
+          <div class="tags"><span class="tag">PrestaShop</span><span class="tag">E-commerce</span><span class="tag">Campañas</span></div>
+          <a class="doc-link" href="docs/web-prestashop-amai-gabe.pdf" target="_blank">Ver capturas ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-c="estrategia">
+        <div class="img"><img src="img/club-plantas.jpg" alt="Plan de marketing digital El Club de las Plantas" loading="lazy"></div>
+        <div class="body">
+          <span class="meta">Marketing digital · Proyecto en equipo</span>
+          <h3>Plan de marketing digital: El Club de las Plantas</h3>
+          <p>Plan completo para una tienda y comunidad de plantas: público objetivo y buyer persona, análisis PESTEL, estrategia SEO, social media y email, previsión de pedidos y reparto de la inversión.</p>
+          <div class="tags"><span class="tag">PESTEL</span><span class="tag">Social media</span><span class="tag">SEO</span><span class="tag">Email</span></div>
+          <a class="doc-link" href="docs/plan-marketing-club-de-las-plantas.pdf" target="_blank">Ver plan ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-c="estrategia">
+        <div class="img"><img src="img/small-affaire.jpg" alt="Análisis de Small Affaire" loading="lazy"></div>
+        <div class="body">
+          <span class="meta">Proyecto final · Marketing digital</span>
+          <h3>Analizando Small Affaire</h3>
+          <p>Auditoría digital de una firma de joyería que solo vende online (web, SEO, SEM, producto y buyer persona) y una campaña de lanzamiento, «Hoy va a ser un buen día», con fashion film, marketing de influencers, automatización de bienvenida por email y un cuadro de KPIs.</p>
+          <div class="tags"><span class="tag">Auditoría</span><span class="tag">Google Ads</span><span class="tag">Email</span><span class="tag">Influencers</span></div>
+          <a class="doc-link" href="docs/tfg-small-affaire.pdf" target="_blank">Ver proyecto ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-c="editorial">
+        <div class="img"><img src="img/revista.jpg" alt="Revista del TFG de Periodismo" loading="lazy"></div>
+        <div class="body">
+          <span class="meta">TFG Periodismo · UPV/EHU · 2016</span>
+          <h3>Revista de moda y estilo de vida</h3>
+          <p>Diseño y dirección de una revista completa como trabajo de fin de grado: línea editorial, secciones, reportajes, entrevistas y maquetación.</p>
+          <div class="tags"><span class="tag">Dirección editorial</span><span class="tag">Redacción</span><span class="tag">InDesign</span></div>
+          <a class="doc-link" href="docs/revista-tfg-periodismo.pdf" target="_blank">Ver revista ↗</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FORMACIÓN -->
+<section id="formacion">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Aprendizaje continuo</span><h2>Formación</h2></div>
+    </div>
+    <div class="edu">
+      <div class="edu-item"><span class="y">2026</span><div><h3>Marketing Digital e IA · BBK Bootcamp</h3><p>The Bridge · 490 h · Google Ads, GA4, GTM, SEMrush, HubSpot, Hotjar</p></div></div>
+      <div class="edu-item"><span class="y">2026</span><div><h3>Comunicar de manera innovadora</h3><p>Instituto Europa / Aspasia</p></div></div>
+      <div class="edu-item"><span class="y">2026</span><div><h3>Transformación Digital · Agentes del Cambio</h3><p>INKOR</p></div></div>
+      <div class="edu-item"><span class="y">2025</span><div><h3>Social Media y Diseño Web</h3><p>INATEC · WordPress, PrestaShop, community management, HTML5/CSS3</p></div></div>
+      <div class="edu-item"><span class="y">2025</span><div><h3>Inside LVMH Certification</h3><p>LVMH</p></div></div>
+      <div class="edu-item"><span class="y">2023–24</span><div><h3>Marketing Digital</h3><p>ESIC</p></div></div>
+      <div class="edu-item"><span class="y">2023</span><div><h3>Copywriting y storytelling en RRSS</h3><p>SPRI</p></div></div>
+      <div class="edu-item"><span class="y">2012–16</span><div><h3>Grado en Periodismo</h3><p>UPV/EHU</p></div></div>
+    </div>
+
+    <div class="tools">
+      <div class="tool-box"><h3>Analítica y SEO</h3><p>GA4, Google Tag Manager, Search Console, SEMrush, Hotjar, Marfeel, Google Ads</p></div>
+      <div class="tool-box"><h3>CRM y email</h3><p>HubSpot, Mailchimp, Klaviyo, Sendy</p></div>
+      <div class="tool-box"><h3>IA y automatización</h3><p>IA generativa para audiencias, redacción, personalización y GEO</p></div>
+      <div class="tool-box"><h3>Diseño y vídeo</h3><p>Canva, Photoshop, Illustrator, InDesign, Premiere</p></div>
+      <div class="tool-box"><h3>Web</h3><p>WordPress, PrestaShop, HTML y CSS</p></div>
+      <div class="tool-box"><h3>Idiomas</h3><p>Castellano nativo · Inglés B2 (First) · Euskera B2</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LINKEDIN -->
+<section id="linkedin" class="linkedin">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Lo que comparto</span><h2>En LinkedIn</h2></div>
+      <p>Allí analizo cómo lanzan sus productos algunas marcas y comento los informes y novedades de marketing digital que más dan que hablar.</p>
+    </div>
+    <div class="li-grid">
+      <div class="li-profile">
+        <div class="avatar">PC</div>
+        <h3>Patricia Carril</h3>
+        <p>Periodista · Marketing digital B2B · Contenidos · SEO · IA</p>
+        <a class="btn li" href="https://www.linkedin.com/in/patricia-social-media-marketing" target="_blank" rel="noopener">Seguir en LinkedIn ↗</a>
+      </div>
+      <div class="li-topics">
+        <a class="li-topic" href="https://www.linkedin.com/in/patricia-social-media-marketing/recent-activity/all/" target="_blank" rel="noopener">
+          <span class="n">01</span>
+          <h3>Estrategias de lanzamiento</h3>
+          <p>Cómo presentan las marcas sus novedades: qué canales eligen, qué mensajes usan y qué podemos aprender de ellas.</p>
+          <span class="go">Leer publicaciones →</span>
+        </a>
+        <a class="li-topic" href="https://www.linkedin.com/in/patricia-social-media-marketing/recent-activity/all/" target="_blank" rel="noopener">
+          <span class="n">02</span>
+          <h3>Informes y tendencias</h3>
+          <p>Los estudios y novedades de marketing digital que salen cada mes, resumidos y con lectura práctica.</p>
+          <span class="go">Leer publicaciones →</span>
+        </a>
+      </div>
+    </div>
+    <!-- POSTS DESTACADOS: en LinkedIn, abre el post › menú "···" › "Insertar publicación" y pega aquí el <iframe> que te da. -->
+    <div class="li-embeds"></div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="contact">
+  <div class="wrap">
+    <span class="eyebrow">Contacto</span>
+    <h2>¿Hablamos de tu próximo proyecto?</h2>
+    <p>Estoy abierta a nuevos retos en marketing digital, contenidos y comunicación.</p>
+    <div class="cta">
+      <a class="btn solid" href="mailto:patricia.carhu@gmail.com">patricia.carhu@gmail.com</a>
+      <a class="btn li" href="https://www.linkedin.com/in/patricia-social-media-marketing" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Patricia Carril · Barakaldo, Bizkaia</span>
+    <span>Los proyectos académicos son ejercicios formativos. Las marcas e imágenes pertenecen a sus propietarios.</span>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.filters button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    const f = b.dataset.f;
+    document.querySelectorAll('.card').forEach(c => c.classList.toggle('hide', f !== 'all' && c.dataset.c !== f));
+  }));
+</script>
+</body>
+</html>
